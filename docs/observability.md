@@ -1,10 +1,12 @@
 # Observability (OTel + Langfuse)
 
-Every forecast run emits an OpenTelemetry trace: one span per agent stage
-(`extract`, `align`, `gate`, `draft`, `finalize`) and one `model_call` span per
+Every batch run (`uv run python -m cultural_signal_graph`) can export an
+OpenTelemetry trace: one span per agent stage (`extract`, `align`, `gate`, `draft`, `finalize`) and one `model_call` span per
 DeepSeek call, each recording model, token usage, and latency (span duration).
 Traces are the process-level audit trail (ADR-0006), complementary to the RDF
 graph's result-level provenance.
+
+The web app does not export traces yet: only the batch command turns tracing on.
 
 ## How it works
 
